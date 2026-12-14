@@ -1,0 +1,13 @@
+{
+  "_comment": "Pre-existing upstream SKILL.md manifests that fail schemas/skill-manifest.schema.json as of the 26D release (12/07/2026). CI ignores these so it only fails on new regressions. Remove an entry once it passes; validate_repo.py warns about stale entries. Run with --strict to see them.",
+  "skill_manifests": [
+    "pillars/cx/customer-data-management/enterprise-profile/run-geocode-generation/SKILL.md",
+    "pillars/cx/customer-data-management/enterprise-profile/run-maintain-geography-name-referencing/SKILL.md",
+    "pillars/cx/subscriptions/SKILL.md",
+    "pillars/hcm/benefits-configuration/benefits-general-configuration/manage-third-party-administrators/SKILL.md",
+    "pillars/hcm/global-payroll/legislation-and-country-extension/configure-legislations-for-human-resources/SKILL.md",
+    "pillars/hcm/recruiting/candidate-experience-configuration/career-sites-configuration/SKILL.md",
+    "pillars/hcm/succession-management-and-talent-pool/SKILL.md",
+    "pillars/hcm/talent-review-setup/SKILL.md"
+  ]
+}
