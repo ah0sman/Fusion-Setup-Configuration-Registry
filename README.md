@@ -176,6 +176,48 @@ configuration blueprints under `project/{project_id}/blueprints`.
 When a skill is revisited, major changes create a new artifact version. Minor
 changes update the current artifact only after user confirmation.
 
+## Creating and Validating a Project Workspace
+
+FSCR already ships the project scaffolder: the
+[Project Workspace Initializer](core/project-mgmt/project-workspace-initializer/SKILL.md).
+It materializes `project/_template` into `project/{project_id}/`, seeds
+`state/project-state.json`, `artifacts/artifact-index.json`, the objective
+artifact and an initializer run record, and stores a SHA-256 checksum of the
+identified task mapping.
+
+```bash
+python3 core/project-mgmt/project-workspace-initializer/scripts/initialize_project_workspace.py \
+  --customer "Example Customer" \
+  --implementation-objective "Implement Oracle Fusion Goal Management" \
+  --pillar HCM --offering "Goal Management" \
+  --identified-task-mapping project/_template/artifacts/shared/runbook/identified-task-mapping.example.json \
+  --no-create-runbook --dry-run
+```
+
+`.github/scripts/validate_repo.py` is an offline structural check for the
+repository and for scaffolded workspaces. It makes no Fusion or network calls.
+
+```bash
+python3 -m pip install pyyaml jsonschema
+python3 .github/scripts/validate_repo.py                          # repository checks (same as CI)
+python3 .github/scripts/validate_repo.py --project <project_id>   # also check a local workspace
+python3 .github/scripts/validate_repo.py --strict                 # ignore the known-issues baseline
+```
+
+| Check | Scope |
+| --- | --- |
+| Schemas are valid Draft 2020-12 JSON Schema | `schemas/*.schema.json` |
+| Front matter validates against `skill-manifest.schema.json`; `skill_id` is unique | every tracked `SKILL.md` |
+| Parses as UTF-8 JSON with no byte-order mark | every tracked `*.json` |
+| Templates validate against their schemas | `project/_template` state and artifact index |
+| State, artifact index and run records validate; `project_id` matches folder | `project/{project_id}` (with `--project`) |
+
+The `Validate repository` GitHub Actions workflow runs the repository checks on
+every pull request and push to `main`. Manifests that already failed the schema
+in the 26D release are listed in `.github/scripts/validate_repo_known_issues.json`,
+so CI fails only on new regressions; the validator warns when a listed manifest
+starts passing so the entry can be removed.
+
 ## Contribution Model
 
 Oracle-contributed canonical skills under `router/`, `core/`, `shared/`, and
